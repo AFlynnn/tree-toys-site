@@ -1,0 +1,82 @@
+{
+ "at-poster.jpg": [
+  1600,
+  901
+ ],
+ "endcap.jpg": [
+  1400,
+  1264
+ ],
+ "film-poster.jpg": [
+  800,
+  450
+ ],
+ "lab.jpg": [
+  1400,
+  935
+ ],
+ "logo-roo.png": [
+  340,
+  366
+ ],
+ "logo-tt.png": [
+  400,
+  197
+ ],
+ "logo-ws.webp": [
+  600,
+  605
+ ],
+ "oem-chem.jpg": [
+  1200,
+  899
+ ],
+ "oem-earth.jpg": [
+  1100,
+  1100
+ ],
+ "oem-frame.jpg": [
+  1100,
+  1100
+ ],
+ "oem-geode.jpg": [
+  1100,
+  1100
+ ],
+ "oem-kloak.jpg": [
+  1100,
+  1100
+ ],
+ "oem-match.jpg": [
+  1200,
+  802
+ ],
+ "oem-snail.jpg": [
+  1200,
+  802
+ ],
+ "oem-stacker.jpg": [
+  1200,
+  1000
+ ],
+ "roo-glow.jpg": [
+  1435,
+  1096
+ ],
+ "roo-stand.jpg": [
+  1080,
+  540
+ ],
+ "shelf-wide.jpg": [
+  2400,
+  848
+ ],
+ "ws-families.jpg": [
+  900,
+  600
+ ],
+ "ws-stand.jpg": [
+  1600,
+  900
+ ]
+}
