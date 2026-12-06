@@ -315,7 +315,6 @@ def home():
 </div>
 <figure class="hero__photo">
 {p.img('factory.jpg', 'The Tree Toys building, with a container truck leaving the gate', lazy=False)}
-<figcaption>[PLACEHOLDER: low-resolution copy from the current site. Original photo requested.]</figcaption>
 </figure>
 </div>
 </div>

@@ -239,7 +239,7 @@ h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; letter-spacing: -0.0
 .hero__grid--photo { align-items: center; }
 .hero__lead { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; color: var(--sage-pale); max-width: 34em; }
 .hero__photo { display: flex; flex-direction: column; gap: 10px; }
-.hero .hero__photo img { width: 100%; aspect-ratio: 790 / 554; object-fit: cover; border-radius: var(--radius); }
+.hero .hero__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
 .hero .hero__photo figcaption { font-size: 13px; color: #C9D8BE; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--green); }
 .stats > div { padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line-2); }
