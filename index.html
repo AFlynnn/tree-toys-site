@@ -20,8 +20,10 @@
 <header class="site-header">
 <div class="wrap">
 <a class="logo" href="./" aria-label="Tree Toys home"><img src="img/logo-tt.png" alt="Tree Toys" width="400" height="197"></a>
-<nav class="nav" aria-label="Main">
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
 <a href="make-it-yours/">Make it yours</a>
+<a href="stock-our-brands/">Stock our brands</a>
 <a href="quality/">Quality</a>
 <a href="about/">About</a>
 <a href="contact/">Meet us</a>
@@ -30,89 +32,76 @@
 </div>
 </header>
 <main id="main">
-<section class="hero">
+<section class="hero hero--page">
 <div class="wrap">
-<div class="hero__grid">
+<div class="hero__grid hero__grid--photo">
+<div class="stack" style="gap: 26px">
 <h1>We make toys for other brands. <span class="hl">We also run two of our own.</span></h1>
-<div class="hero__side">
-<p>That second part is why the first part works. Tree Toys designs and makes science kits, wooden games and puzzles, and sells its own as WILD! Science and Roo Games. What we learn on our shelf goes into yours.</p>
+<p class="hero__lead">We design, make and sell our own two brands, WILD! Science and Roo Games. What we learn selling them goes into what we make for you.</p>
 <div class="btn-row">
 <a class="btn btn--yellow" href="#talk">Start a conversation</a>
-<a class="btn btn--ghost" href="#proof">See the evidence</a>
+<a class="btn btn--ghost" href="#pack">Get the capability pack</a>
 </div>
 </div>
-</div>
-<figure>
-<figcaption>Our own shelf: the 2027 WILD! Science range.</figcaption>
-<img src="img/shelf-wide.jpg" alt="The full 2027 WILD! Science range laid out across four retail bays" width="2400" height="848">
+<figure class="hero__photo">
+<img src="img/factory.jpg" alt="The Tree Toys building, with a container truck leaving the gate" width="790" height="554">
+<figcaption>[PLACEHOLDER: low-resolution copy from the current site. Original photo requested.]</figcaption>
 </figure>
+</div>
 </div>
 </section>
 <div class="strip">
 <div class="wrap">
 <span class="tagline">Dreamed up. Drawn up. Made properly.</span>
-<span>Australian-founded · Taipei-based · 30+ years · Audited: BV · Sedex · ICTI · SGS · FSC</span>
+<span>Australian-founded · Taipei-based · Audited: BV · Sedex · ICTI · SGS · FSC</span>
 </div>
 </div>
 
-<section class="section section--tight-bottom" aria-labelledby="offer-h">
-<div class="wrap cols">
-<div class="stack">
-<p class="eyebrow">Make it yours</p>
-<h2 class="h2--sm" id="offer-h">Science kits and wooden games, under your brand.</h2>
-<p class="lead">Start from a range that already works on shelf, or bring us the idea and we'll build it with you. Your logo goes where ours would.</p>
-<a class="arrow-link" href="make-it-yours/">See how Make it yours works <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+<section class="section section--tight-bottom" aria-label="Tree Toys in numbers">
+<div class="wrap">
+<dl class="stats">
+<div><dt>30+</dt><dd>years making children's products</dd></div><div><dt>172,000 sq ft</dt><dd>factory production area <span class="tc">[TO CONFIRM]</span></dd></div><div><dt>150+</dt><dd>staff <span class="tc">[TO CONFIRM]</span></dd></div><div><dt>500,000+</dt><dd>units a month <span class="tc">[TO CONFIRM]</span></dd></div><div><dt>41</dt><dd>WILD! Science kits</dd></div><div><dt>45</dt><dd>Roo Games titles</dd></div><div><dt>5</dt><dd>third-party audits</dd></div><div><dt>[N]</dt><dd>countries sold in <span class="tc">[TO CONFIRM]</span></dd></div>
+</dl>
 </div>
-<div class="packs">
-<img src="img/oem-chem.jpg" alt="A chemistry lab kit in generic packaging with a your-logo panel" width="1200" height="899" class="left" loading="lazy" decoding="async">
-<img src="img/oem-frame.jpg" alt="A wooden frame game in generic packaging" width="1100" height="1100" loading="lazy" decoding="async">
-<img src="img/oem-snail.jpg" alt="A wooden pull-along toy and its box in generic packaging" width="1200" height="802" class="left" loading="lazy" decoding="async">
+</section>
+
+<section class="section section--tight-bottom" id="shelf">
+<div class="wrap stack" style="gap: 28px">
+<div class="cols cols--end">
+<h2>Made here. Sold there.</h2>
+<p class="lead">This is our own shelf: the 2027 WILD! Science range. We planned it, designed it, tested it and sell it to retailers ourselves.</p>
+</div>
+<img src="img/shelf-wide.jpg" alt="The full 2027 WILD! Science range laid out across four retail bays" width="2400" height="848" class="pic pic--shelf" loading="lazy" decoding="async">
+</div>
+</section>
+<section class="section" id="factory">
+<div class="wrap stack stack--lg">
+<div class="cols cols--end">
+<div class="stack"><p class="eyebrow">The factory and the people</p><h2>Where it is made.</h2></div>
+<p class="lead">[HOW PRODUCTION IS DESCRIBED: own factory, partner factories, or both. To confirm with Dennis.]</p>
+</div>
+<div class="cols cols--top">
+<figure class="film-fig"><div class="film"><video controls preload="none" poster="img/film-poster.jpg" aria-label="Inside Tree Toys, a two-minute film"><source src="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4" type="video/mp4"><a href="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4">Watch the Tree Toys film</a></video></div><figcaption><b>Inside Tree Toys.</b> Two minutes: the Taipei office, the lab, the packing lines and the people.</figcaption></figure>
+<div class="proof-photos">
+<figure><img src="img/paint-line.jpg" alt="A drying line of fans on the painting floor" width="790" height="590" class="pic pic--43" loading="lazy" decoding="async"><figcaption>Drying line on the painting floor.</figcaption></figure>
+<figure><img src="img/lab-real.jpg" alt="Three members of the compliance team working in the Taipei lab" width="790" height="524" class="pic pic--43" loading="lazy" decoding="async"><figcaption>The compliance lab in our Taipei office.</figcaption></figure>
+</div>
 </div>
 </div>
 </section>
 
-<section class="section section--tight-bottom" id="proof">
+<section class="section section--sand" id="proof">
 <div class="wrap stack stack--lg">
 <div class="stack narrow">
 <p class="eyebrow">The evidence</p>
 <h2>Four things we do for our own brands before we do them for yours.</h2>
 </div>
-<div class="evidence">
-<article>
-<div class="stack">
-<div class="tag"><span class="num">01</span><img src="img/logo-ws.webp" alt="WILD! Science" width="600" height="605" loading="lazy" decoding="async"></div>
-<h3>Plan a range, not a one-off.</h3>
-<p class="lead">One master brand, six ranges, 41 kits. Each range has a clear role and price tier, so two bays or four still read as one system.</p>
+<div class="grid grid--ev">
+<article class="card ev"><img src="img/ws-families.jpg" alt="Six WILD! Science packs, one from each range" width="900" height="600" class="cover-32" loading="lazy" decoding="async"><div class="card__body"><div class="tag"><span class="num">01</span><img src="img/logo-ws.webp" alt="WILD! Science" width="600" height="605" loading="lazy" decoding="async"></div><h3>Plan a range, not a one-off.</h3><p>One master brand, six ranges, 41 kits. Each range has a clear role and price tier, so two bays or four still read as one system.</p></div></article>
+<article class="card ev"><img src="img/endcap.jpg" alt="The 2027 WILD! Science range on a retail end cap" width="1400" height="1264" class="cover-32" loading="lazy" decoding="async"><div class="card__body"><div class="tag"><span class="num">02</span><img src="img/logo-ws.webp" alt="WILD! Science" width="600" height="605" loading="lazy" decoding="async"></div><h3>Design the pack to sell from the shelf.</h3><p>Every WILD! Science kit has new artwork for 2027: clearer titles, one family look, and the experiment on the front where a child can see it.</p></div></article>
+<article class="card ev"><img src="img/roo-glow.jpg" alt="Two children shining a UV torch over a Glow and Solve floor puzzle" width="1435" height="1096" class="cover-32" loading="lazy" decoding="async"><div class="card__body"><div class="tag"><span class="num">03</span><img src="img/logo-roo.png" alt="Roo Games" width="340" height="366" loading="lazy" decoding="async"></div><h3>Build formats that keep growing.</h3><p>Glow &amp; Solve turns a giant floor puzzle into a mystery: build it, shine the UV torch, solve the case. Same system, new adventure with every title.</p></div></article>
+<article class="card ev"><img src="img/lab-real.jpg" alt="Three members of the compliance team working in the Taipei lab" width="790" height="524" class="cover-32" loading="lazy" decoding="async"><div class="card__body"><div class="tag"><span class="num">04</span></div><h3>Take it through the audits.</h3><p>Our own kits face the same checks your quality team will ask about: BV, Sedex, ICTI, SGS and FSC. The compliance team sits in our Taipei office, next to the designers.</p><a class="arrow-link" href="quality/">Quality and compliance <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div></article>
 </div>
-<img src="img/ws-families.jpg" alt="Six WILD! Science packs, one from each range" width="900" height="600" class="pic pic--32" loading="lazy" decoding="async">
-</article>
-<article class="flip">
-<div class="stack">
-<div class="tag"><span class="num">02</span><img src="img/logo-ws.webp" alt="WILD! Science" width="600" height="605" loading="lazy" decoding="async"></div>
-<h3>Design the pack to sell from the shelf.</h3>
-<p class="lead">Every WILD! Science kit has new artwork for 2027: clearer titles, one family look, and the experiment on the front where a child can see it.</p>
-</div>
-<img src="img/endcap.jpg" alt="The 2027 WILD! Science range on a retail end cap" width="1400" height="1264" class="pic pic--32 pic--top" loading="lazy" decoding="async">
-</article>
-<article>
-<div class="stack">
-<div class="tag"><span class="num">03</span><img src="img/logo-roo.png" alt="Roo Games" width="340" height="366" loading="lazy" decoding="async"></div>
-<h3>Build formats that keep growing.</h3>
-<p class="lead">Glow &amp; Solve turns a giant floor puzzle into a mystery: build it, shine the UV torch, solve the case. Same system, new adventure with every title.</p>
-</div>
-<img src="img/roo-glow.jpg" alt="Two children shining a UV torch over a Glow and Solve floor puzzle" width="1435" height="1096" class="pic pic--32" loading="lazy" decoding="async">
-</article>
-<article class="flip">
-<div class="stack">
-<div class="tag"><span class="num">04</span></div>
-<h3>Take it through the audits.</h3>
-<p class="lead">Our own kits face the same checks your quality team will ask about: BV, Sedex, ICTI, SGS and FSC. The compliance team sits in our Taipei office, next to the designers.</p>
-<a class="arrow-link" href="quality/">Quality and compliance <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
-</div>
-<img src="img/lab.jpg" alt="A compliance technician testing a sample in the lab" width="1400" height="935" class="pic pic--32" loading="lazy" decoding="async">
-</article>
-</div>
-<div class="brand-links"><span>See the brands for yourself:</span><a href="https://wildscience.net/">wildscience.net</a><a href="https://www.roogames.co/">roogames.co</a></div>
 </div>
 </section>
 
@@ -120,7 +109,7 @@
 <div class="wrap panel">
 <div class="cols cols--end">
 <h2>Now put <span class="hl">your name</span> on it.</h2>
-<p class="lead">Make it yours. The science and the wood are ours. The brand on the front of the box is yours, and you don't have to start from zero.</p>
+<p class="lead">Make it yours. The science and the wood are ours. The brand on the front of the box is yours. You do not have to start from zero.</p>
 </div>
 <div class="packs packs--4">
 <img src="img/oem-earth.jpg" alt="An earth science lab kit in generic packaging" width="1100" height="1100" loading="lazy" decoding="async">
@@ -132,10 +121,17 @@
 <div class="option"><p class="eyebrow">Option A</p><h3>Start from our range</h3><p>Pick from kits and games we already make. We put your brand, your artwork and your languages on a packaging system that's been built for the shelf.</p><p class="punch">The fastest way to a finished range.</p></div>
 <div class="option"><p class="eyebrow">Option B</p><h3>Build something of your own</h3><p>Change what's in the box, not just what's on it. Custom components, exclusive parts, a set built around your market, or a new product developed together.</p><p class="punch">A product your competitors can't offer.</p></div>
 </div>
-<dl class="grid grid--4 changes">
-<div><dt>Artwork</dt><dd>Logo, colours and illustration across the whole pack.</dd></div><div><dt>Packaging</dt><dd>Box size, structure, window and finish to suit your shelf.</dd></div><div><dt>Contents</dt><dd>Choose the experiments, pieces and components that go in.</dd></div><div><dt>Exclusive parts</dt><dd>Specially designed components made only for your product.</dd></div>
-</dl>
 <a class="btn btn--yellow" href="make-it-yours/" style="align-self: flex-start">How Make it yours works</a>
+</div>
+</section>
+
+<section class="section section--tight-top" id="stock">
+<div class="wrap callout callout--sand">
+<div class="stack">
+<p class="eyebrow">Distributors and retailers</p>
+<h2 class="h2--sm">Want to stock WILD! Science or Roo Games?</h2>
+</div>
+<div class="stack"><p>Tell us your country and your channel. We will send the 2027 catalogue and put you in touch with the right person.</p><a class="btn btn--dark" href="stock-our-brands/" style="align-self: flex-start">Stock our brands</a></div>
 </div>
 </section>
 
@@ -144,42 +140,36 @@
 <div class="stack">
 <p class="eyebrow">Before you ask</p>
 <h2>Straight answers.</h2>
-<p class="lead">The questions a product manager asks in the first meeting, answered here so the meeting can be about your range.</p>
-<a class="btn btn--dark" href="#talk" style="align-self: flex-start; margin-top: 8px">Ask us something else</a>
+<p class="lead">The questions a product manager asks in the first meeting.</p>
 </div>
 <dl class="qa">
-<div><dt>Can we change what's in the box?</dt><dd>Yes. Choose the experiments, pieces and components, or have parts designed only for your product.</dd></div>
 <div><dt>Whose name is on the pack?</dt><dd>Your brand leads the pack. Kinlea Holdings / Tree Toys remains the designer and maker of the product, and our IP notice stays on the box.</dd></div>
-<div><dt>What are the minimums and lead times?</dt><dd>Practical minimums and clear production timelines. Tell us the range you have in mind and we'll give you straight answers on quantities and timing.</dd></div>
+<div><dt>What are the minimums and lead times?</dt><dd>It depends on the product, the packaging and how much you change. Tell us the range and we will give you both in our first reply.</dd></div>
 <div><dt>Do we see it before you make it?</dt><dd>Always. You review and approve samples before production begins.</dd></div>
 <div><dt>Is it audited and tested?</dt><dd>Audited: BV, Sedex, ICTI, SGS and FSC. ISO 9001 quality management [CERTIFICATE HOLDER TO CONFIRM]. Products tested to ISO 8124 and CE requirements.</dd></div>
-<div><dt>Will our product end up on your website?</dt><dd>No. Every pack shown here is a Tree Toys product in generic packaging. We never show another customer's product.</dd></div>
 </dl>
 </div>
 </section>
 
-<section class="section section--tight-bottom">
-<div class="wrap stack" style="gap: 36px">
-<h2 class="h2--sm">Five steps, one team.</h2>
-<ol class="steps">
-<li><b><span>1</span>Talk</b>Tell us your market, your shelf and what you want the range to do.</li>
-<li><b><span>2</span>Shape</b>We propose products, contents and a packaging direction for your brand.</li>
-<li><b><span>3</span>Sample</b>Review and approve samples before production begins.</li>
-<li><b><span>4</span>Order</b>Confirm quantities and timing once you're happy with the sample.</li>
-<li><b><span>5</span>Production</b>We manufacture and ship, product and packaging together.</li>
-</ol>
+<section class="section section--tight-bottom" id="pack" aria-label="Lighter first steps">
+<div class="wrap grid grid--2">
+<div class="lite">
+<p class="eyebrow">Not ready to talk yet?</p>
+<h3>Get the capability pack</h3>
+<p>A short PDF: who we are, what we make, our audits and the five steps. Email only.</p>
+<form class="inline-form" action="#" method="post" data-to="sales@treetoys.com.tw">
+<label for="k-email">Email</label>
+<div class="inline-form__row"><input id="k-email" name="email" type="email" autocomplete="email" required><button class="btn btn--dark" type="submit">Send me the pack</button></div>
+<p class="form__note">[CAPABILITY PACK PDF TO COME FROM OPS] Test build: this form does not send yet.</p>
+</form>
 </div>
-</section>
-
-<section class="section" id="people">
-<div class="wrap cols">
-<div class="stack">
-<p class="eyebrow">Who you'd be working with</p>
-<h2 class="h2--sm">Australian&#8209;founded. Taipei&#8209;based. Thirty years in.</h2>
-<p class="lead">Design, development, art and compliance sit together in our Taipei office. Production is in China. One team handles the product and the packaging, so nothing falls between two suppliers.</p>
-<a class="arrow-link" href="about/">About Tree Toys <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+<div class="lite">
+<p class="eyebrow">Prefer to see a face?</p>
+<h3>Book a video call</h3>
+<p>Thirty minutes with the sales team, any time of year. Bring your range plans.</p>
+<a class="btn btn--dark" href="#talk" style="align-self: flex-start">Book a video call</a>
+<p class="form__note">[VIDEO CALL BOOKING LINK TO COME FROM OPS]</p>
 </div>
-<div class="film"><video controls preload="none" poster="img/film-poster.jpg" aria-label="Two minutes inside Tree Toys"><source src="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4" type="video/mp4"><a href="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4">Watch the Tree Toys film</a></video></div>
 </div>
 </section>
 <section class="section section--dark" id="talk">
@@ -193,7 +183,7 @@
 <a href="https://treetoys.com/nuremberg-book/">Book a time in Nuremberg</a>
 </div>
 </div>
-<form class="form" action="#" method="post" onsubmit="return false">
+<form class="form" action="#" method="post" data-to="sales@treetoys.com.tw">
 <div class="fields">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
@@ -222,6 +212,19 @@
 </form>
 </div>
 </section>
+<section class="section preview-band" aria-labelledby="preview-h">
+<div class="wrap cols">
+<div class="stack" style="gap: 8px">
+<h2 class="h2--sm" id="preview-h">The Tree Toys Preview</h2>
+<p class="lead">Our trade newsletter, every two months: new ranges, launches and where to find us.</p>
+</div>
+<form class="inline-form" action="#" method="post" data-to="sales@treetoys.com.tw">
+<label for="p-email">Email</label>
+<div class="inline-form__row"><input id="p-email" name="email" type="email" autocomplete="email" required><button class="btn btn--dark" type="submit">Sign up</button></div>
+<p class="form__note">Test build: this form does not send yet.</p>
+</form>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
@@ -238,14 +241,25 @@
 <a href="tel:+886227978086">+886 2 2797 8086</a>
 </div>
 <div class="col">
-<b>The Tree Toys Preview</b>
-<div>Our trade newsletter, every two months: new ranges, launches and where to find us.</div>
-<a href="contact/#talk"><b>Sign up for The Preview</b></a>
+<b>Site</b>
+<a href="make-it-yours/">Make it yours</a>
+<a href="stock-our-brands/">Stock our brands</a>
+<a href="quality/">Quality and compliance</a>
 <div class="links"><a href="https://wildscience.net/">WILD! Science</a><a href="https://www.roogames.co/">Roo Games</a><a href="https://treetoys.com/privacy/">Privacy</a></div>
 </div>
 </div>
 <div class="legal">© 2026 Tree Toys Corporation</div>
 </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+  if (b && n) b.addEventListener('click', function () {
+    var open = n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+})();
+</script>
 </body>
 </html>

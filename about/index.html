@@ -20,8 +20,10 @@
 <header class="site-header">
 <div class="wrap">
 <a class="logo" href="../" aria-label="Tree Toys home"><img src="../img/logo-tt.png" alt="Tree Toys" width="400" height="197"></a>
-<nav class="nav" aria-label="Main">
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
 <a href="../make-it-yours/">Make it yours</a>
+<a href="../stock-our-brands/">Stock our brands</a>
 <a href="../quality/">Quality</a>
 <a href="../about/" aria-current="page">About</a>
 <a href="../contact/">Meet us</a>
@@ -47,7 +49,7 @@
 
 <section class="section section--tight-bottom">
 <div class="wrap cols">
-<div class="film"><video controls preload="none" poster="../img/film-poster.jpg" aria-label="Two minutes inside Tree Toys"><source src="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4" type="video/mp4"><a href="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4">Watch the Tree Toys film</a></video></div>
+<img src="../img/factory.jpg" alt="The Tree Toys building, with a container truck leaving the gate" width="790" height="554" class="pic pic--32" loading="lazy" decoding="async">
 <div class="stack">
 <p class="eyebrow">Our story</p>
 <h2 class="h2--sm">Making children's products properly for more than thirty years.</h2>
@@ -55,14 +57,18 @@
 </div>
 </div>
 </section>
-
-<section class="section">
-<div class="wrap stack" style="gap: 36px">
-<h2 class="h2--sm">Where the work happens.</h2>
-<div class="grid grid--3">
-<div class="rule"><div class="eyebrow">Taipei</div><div class="t">Design to compliance</div><p>Design, development, art, compliance and sales sit together in our Taipei office.</p></div>
-<div class="rule"><div class="eyebrow">China</div><div class="t">Production</div><p>[HOW PRODUCTION IS DESCRIBED: own factory, partner factories, or both. To confirm.]</p></div>
-<div class="rule"><div class="eyebrow">Worldwide</div><div class="t">Sold through partners</div><p>WILD! Science and Roo Games reach families through distributors and retailers around the world.</p></div>
+<section class="section" id="factory">
+<div class="wrap stack stack--lg">
+<div class="cols cols--end">
+<div class="stack"><p class="eyebrow">The factory and the people</p><h2>Where the work happens.</h2></div>
+<p class="lead">[HOW PRODUCTION IS DESCRIBED: own factory, partner factories, or both. To confirm with Dennis.]</p>
+</div>
+<div class="cols cols--top">
+<figure class="film-fig"><div class="film"><video controls preload="none" poster="../img/film-poster.jpg" aria-label="Inside Tree Toys, a two-minute film"><source src="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4" type="video/mp4"><a href="https://treetoys.com/wp-content/uploads/2020/12/TT_final_edit_compressed.mp4">Watch the Tree Toys film</a></video></div><figcaption><b>Inside Tree Toys.</b> Two minutes: the Taipei office, the lab, the packing lines and the people.</figcaption></figure>
+<div class="proof-photos">
+<figure><img src="../img/paint-line.jpg" alt="A drying line of fans on the painting floor" width="790" height="590" class="pic pic--43" loading="lazy" decoding="async"><figcaption>Drying line on the painting floor.</figcaption></figure>
+<figure><img src="../img/lab-real.jpg" alt="Three members of the compliance team working in the Taipei lab" width="790" height="524" class="pic pic--43" loading="lazy" decoding="async"><figcaption>The compliance lab in our Taipei office.</figcaption></figure>
+</div>
 </div>
 </div>
 </section>
@@ -77,6 +83,7 @@
 <article class="card"><img src="../img/endcap.jpg" alt="The 2027 WILD! Science range on a retail end cap" width="1400" height="1264" class="cover-1610" loading="lazy" decoding="async"><div class="card__body"><div class="brand-head"><img src="../img/logo-ws.webp" alt="" width="600" height="605" loading="lazy" decoding="async"><div><h3>WILD! Science</h3><div class="small">Science kits, ages 3+ to 10+</div></div></div><p>Six ranges, 41 kits, one master brand. Rebuilt for 2027 with new artwork on every kit.</p><a class="arrow-link" href="https://wildscience.net/">Visit wildscience.net <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div></article>
 <article class="card"><img src="../img/at-poster.jpg" alt="Adventure Tiles artwork: four young explorers looking out over a valley" width="1600" height="901" class="cover-1610" loading="lazy" decoding="async"><div class="card__body"><div class="brand-head"><img src="../img/logo-roo.png" alt="" width="340" height="366" loading="lazy" decoding="async"><div><h3>Roo Games</h3><div class="small">Games, puzzles and wooden play</div></div></div><p>Nine ranges and 45 titles, from first wooden toys to strategy games.</p><a class="arrow-link" href="https://www.roogames.co/">Visit roogames.co <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div></article>
 </div>
+<a class="arrow-link" href="../stock-our-brands/">Stock our brands <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
 </div>
 </section>
 
@@ -84,12 +91,25 @@
 <div class="wrap stack" style="gap: 32px">
 <div class="stack narrow">
 <p class="eyebrow">The team</p>
-<h2 class="h2--sm">The people you'd be working with.</h2>
+<h2 class="h2--sm">The people you would be working with.</h2>
 </div>
 <div class="grid grid--4">
 <div class="ph">[PHOTO, NAME, ROLE]</div><div class="ph">[PHOTO, NAME, ROLE]</div><div class="ph">[PHOTO, NAME, ROLE]</div><div class="ph">[PHOTO, NAME, ROLE]</div>
 </div>
-<p class="todo">[Names, titles and current photos to come from Dennis. The photos on the live site date from 2020.]</p>
+<p class="todo">[Names, titles and current photos to come from Dennis. The photos on the current site date from 2020.]</p>
+</div>
+</section>
+<section class="section preview-band" aria-labelledby="preview-h">
+<div class="wrap cols">
+<div class="stack" style="gap: 8px">
+<h2 class="h2--sm" id="preview-h">The Tree Toys Preview</h2>
+<p class="lead">Our trade newsletter, every two months: new ranges, launches and where to find us.</p>
+</div>
+<form class="inline-form" action="#" method="post" data-to="sales@treetoys.com.tw">
+<label for="p-email">Email</label>
+<div class="inline-form__row"><input id="p-email" name="email" type="email" autocomplete="email" required><button class="btn btn--dark" type="submit">Sign up</button></div>
+<p class="form__note">Test build: this form does not send yet.</p>
+</form>
 </div>
 </section>
 </main>
@@ -108,14 +128,25 @@
 <a href="tel:+886227978086">+886 2 2797 8086</a>
 </div>
 <div class="col">
-<b>The Tree Toys Preview</b>
-<div>Our trade newsletter, every two months: new ranges, launches and where to find us.</div>
-<a href="../contact/#talk"><b>Sign up for The Preview</b></a>
+<b>Site</b>
+<a href="../make-it-yours/">Make it yours</a>
+<a href="../stock-our-brands/">Stock our brands</a>
+<a href="../quality/">Quality and compliance</a>
 <div class="links"><a href="https://wildscience.net/">WILD! Science</a><a href="https://www.roogames.co/">Roo Games</a><a href="https://treetoys.com/privacy/">Privacy</a></div>
 </div>
 </div>
 <div class="legal">© 2026 Tree Toys Corporation</div>
 </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+  if (b && n) b.addEventListener('click', function () {
+    var open = n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+})();
+</script>
 </body>
 </html>

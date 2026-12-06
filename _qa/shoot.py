@@ -1,6 +1,6 @@
 import sys,asyncio
 from playwright.async_api import async_playwright
-pages={"home":"","make":"make-it-yours/","quality":"quality/","about":"about/","contact":"contact/"}
+pages={"home":"","make":"make-it-yours/","stock":"stock-our-brands/","quality":"quality/","about":"about/","contact":"contact/"}
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])

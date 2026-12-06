@@ -78,5 +78,17 @@
  "ws-stand.jpg": [
   1600,
   900
+ ],
+ "factory.jpg": [
+  790,
+  554
+ ],
+ "lab-real.jpg": [
+  790,
+  524
+ ],
+ "paint-line.jpg": [
+  790,
+  590
  ]
 }

@@ -20,8 +20,10 @@
 <header class="site-header">
 <div class="wrap">
 <a class="logo" href="../" aria-label="Tree Toys home"><img src="../img/logo-tt.png" alt="Tree Toys" width="400" height="197"></a>
-<nav class="nav" aria-label="Main">
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">
 <a href="../make-it-yours/" aria-current="page">Make it yours</a>
+<a href="../stock-our-brands/">Stock our brands</a>
 <a href="../quality/">Quality</a>
 <a href="../about/">About</a>
 <a href="../contact/">Meet us</a>
@@ -107,7 +109,7 @@
 <h2>Straight answers.</h2>
 </div>
 <dl class="qa">
-<div><dt>What are the minimums and lead times?</dt><dd>Practical minimums and clear production timelines. Tell us the range you have in mind and we'll give you straight answers on quantities and timing.</dd></div>
+<div><dt>What are the minimums and lead times?</dt><dd>It depends on the product, the packaging and how much you change. Tell us the range and we will give you both in our first reply.</dd></div>
 <div><dt>Whose name is on the pack?</dt><dd>Your brand leads the pack. Kinlea Holdings / Tree Toys remains the designer and maker of the product, and our IP notice stays on the box.</dd></div>
 <div><dt>Do we see it before you make it?</dt><dd>Always. You review and approve samples before production begins.</dd></div>
 <div><dt>Who handles the packaging?</dt><dd>We do. One team handles the product and the packaging, so nothing falls between two suppliers.</dd></div>
@@ -125,7 +127,7 @@
 <a href="https://treetoys.com/nuremberg-book/">Book a time in Nuremberg</a>
 </div>
 </div>
-<form class="form" action="#" method="post" onsubmit="return false">
+<form class="form" action="#" method="post" data-to="sales@treetoys.com.tw">
 <div class="fields">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
@@ -154,6 +156,19 @@
 </form>
 </div>
 </section>
+<section class="section preview-band" aria-labelledby="preview-h">
+<div class="wrap cols">
+<div class="stack" style="gap: 8px">
+<h2 class="h2--sm" id="preview-h">The Tree Toys Preview</h2>
+<p class="lead">Our trade newsletter, every two months: new ranges, launches and where to find us.</p>
+</div>
+<form class="inline-form" action="#" method="post" data-to="sales@treetoys.com.tw">
+<label for="p-email">Email</label>
+<div class="inline-form__row"><input id="p-email" name="email" type="email" autocomplete="email" required><button class="btn btn--dark" type="submit">Sign up</button></div>
+<p class="form__note">Test build: this form does not send yet.</p>
+</form>
+</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
@@ -170,14 +185,25 @@
 <a href="tel:+886227978086">+886 2 2797 8086</a>
 </div>
 <div class="col">
-<b>The Tree Toys Preview</b>
-<div>Our trade newsletter, every two months: new ranges, launches and where to find us.</div>
-<a href="../contact/#talk"><b>Sign up for The Preview</b></a>
+<b>Site</b>
+<a href="../make-it-yours/">Make it yours</a>
+<a href="../stock-our-brands/">Stock our brands</a>
+<a href="../quality/">Quality and compliance</a>
 <div class="links"><a href="https://wildscience.net/">WILD! Science</a><a href="https://www.roogames.co/">Roo Games</a><a href="https://treetoys.com/privacy/">Privacy</a></div>
 </div>
 </div>
 <div class="legal">© 2026 Tree Toys Corporation</div>
 </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+  if (b && n) b.addEventListener('click', function () {
+    var open = n.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('form').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); }); });
+})();
+</script>
 </body>
 </html>
