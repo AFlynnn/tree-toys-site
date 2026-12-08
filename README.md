@@ -18,7 +18,7 @@ Static site for treetoys.com. Direction B, "Proof first". Design pass of 8 Dec 2
 - The generated HTML is committed, so hosting only needs to copy the files.
 
 ## Look (design pass, 8 Dec 2026)
-- One loud place, everything else quiet. The loud place is the amber stage (the logo's amber): the home hero and the "Now put your name on it" block. The rest is a white page, the logo's black for type, the logo's green for links and small labels, and one deep green for the dark blocks.
+- The home hero is a deep green studio with a soft pool of light on the floor, so the packs and the white boxes carry the colour. "Now put your name on it" is a plain grey studio, so the visitor's own logo colour is the only colour there. Amber (the logo's amber) is an accent only: the main buttons on dark and the thin tagline strip. A full amber stage was tried on 8 Dec and Alex found it visually overwhelming. The rest is a white page, the logo's black for type and the logo's green for links and small labels.
 - No single brand is the hero. The home line-up shows WILD! Science packs, plain white boxes, and Roo Games packs on one floor: two brands we run, and yours in the middle.
 - No tracked capital labels, no pill buttons, no numbered circles, no boxed cards around pictures. Pictures run large or edge to edge.
 - Inner pages only picked up the new colours, type and buttons in this pass. Their layouts are still the December review ones.
