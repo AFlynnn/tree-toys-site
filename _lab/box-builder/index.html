@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tree Toys box builder: rough prototype</title>
+<meta name="claude:search" content="Rough prototype of a box builder for the Tree Toys trade website. Pick a science kit or wooden game, pick one of the ready-made box designs, add your own logo, and see the finished box in 3D. Made to show the team the idea before anything is built for real.">
+<link rel="icon" href="img/logo-tt.png">
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+/* Box builder prototype. Uses the site's fonts, colours and buttons. */
+.bb-bar { background: #FFE27A; color: var(--ink); text-align: center; font-size: 14px; font-weight: 600; padding: 9px var(--pad); }
+.bb-top { display: flex; align-items: center; gap: 16px; padding: 14px var(--pad); box-shadow: 0 1px 0 var(--line); }
+.bb-top img { height: 44px; width: auto; }
+.bb-top span { font-size: 15px; color: var(--muted); }
+.bb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); min-height: calc(100vh - 110px); }
+.bb-steps { padding: clamp(24px, 3vw, 44px) var(--pad) 56px; display: flex; flex-direction: column; gap: 28px; max-width: 640px; margin-left: auto; width: 100%; }
+.bb-steps h1 { font-size: clamp(38px, 4.4vw, 64px); }
+.bb-steps > p { color: var(--body); max-width: 30em; }
+.bb-step { border-top: 3px solid var(--ink); padding-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.bb-step h2 { font-size: 26px; letter-spacing: -0.02em; display: flex; gap: 12px; align-items: baseline; }
+.bb-step h2 span { color: var(--leaf); }
+.bb-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.bb-opt { font: inherit; text-align: left; background: var(--white); border: 2px solid var(--line-2); border-radius: 8px; padding: 8px 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; color: var(--ink); min-height: 44px; }
+.bb-opt img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 4px; background: var(--sand-2); }
+.bb-opt b { font-size: 14px; line-height: 1.2; }
+.bb-opt small { font-size: 13px; color: var(--muted); }
+.bb-opt:hover { border-color: var(--ink); }
+.bb-opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.bb-opt:focus-visible, .bb-pick:focus-within { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.bb-soon { border: 2px dashed var(--line-2); border-radius: 8px; padding: 12px; display: flex; align-items: center; font-size: 14px; color: var(--muted); min-height: 120px; }
+.bb-pick { position: relative; align-self: flex-start; }
+.bb-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.bb-row { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.bb-link { font: inherit; font-weight: 600; background: none; border: 0; padding: 8px 2px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: var(--ink); min-height: 44px; }
+.bb-note { font-size: 14px; color: var(--muted); }
+.bb-name { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; max-width: 22em; }
+.bb-name input { font: inherit; font-weight: 500; padding: 12px 14px; border: 2px solid var(--line-2); border-radius: 8px; min-height: 48px; color: var(--ink); background: var(--white); }
+.bb-name input:focus { outline: 3px solid var(--leaf); outline-offset: 2px; border-color: var(--ink); }
+.bb-plate span { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; color: var(--ink); text-align: center; white-space: nowrap; }
+.bb-stage { background: radial-gradient(ellipse 80% 60% at 50% 70%, #DDDBD5 0%, #C6C4BD 100%); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 24px 130px; overflow: hidden; }
+.bb-box { position: relative; isolation: isolate; flex: none; width: min(132%, 150vh, 1250px); aspect-ratio: 4 / 3; }
+.bb-box > img { width: 100%; height: 100%; }
+.bb-faces { position: absolute; left: 0; top: 0; transform-origin: 0 0; mix-blend-mode: multiply; pointer-events: none; }
+.bb-face { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.bb-face img.art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.bb-plate { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+.bb-plate img { width: 84%; height: 78%; object-fit: contain; max-width: none; }
+.bb-sum { margin-top: -9vh; position: relative; text-align: center; font-weight: 600; color: var(--ink); max-width: 30em; }
+.bb-sum small { display: block; font-weight: 500; color: #4A4840; font-size: 14px; margin-top: 4px; }
+.bb-stage.over { outline: 4px dashed var(--ink); outline-offset: -14px; }
+@media (max-width: 860px) {
+  .bb { grid-template-columns: 1fr; }
+  .bb-stage { position: relative; height: auto; order: -1; padding: 8px 8px 28px; }
+  .bb-box { width: 128%; }
+  .bb-sum { margin-top: -6vw; }
+  .bb-steps { max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="bb-bar">Rough prototype for the team. Not on the website. The send button does nothing yet.</div>
+<div class="bb-top"><img src="img/logo-tt.png" alt="Tree Toys"><span>Make it yours</span></div>
+<main class="bb">
+<div class="bb-steps">
+<div class="stack">
+<h1>Build your box.</h1>
+<p>Pick a product, pick a box design, add your logo. You see your own pack in under a minute.</p>
+</div>
+<section class="bb-step" aria-labelledby="s1"><h2 id="s1"><span>1</span>Pick a product</h2><div class="bb-opts" id="kits"></div></section>
+<section class="bb-step" aria-labelledby="s2"><h2 id="s2"><span>2</span>Pick a box design</h2><div class="bb-opts" id="designs"></div></section>
+<section class="bb-step" aria-labelledby="s3"><h2 id="s3"><span>3</span>Add your logo</h2>
+<div class="bb-row">
+<label class="btn btn--dark bb-pick"><input type="file" accept="image/*" id="logo" aria-describedby="logo-note">Choose your logo</label>
+<button class="bb-link" id="clear" type="button" hidden>Remove logo</button>
+</div>
+<p class="bb-note" id="logo-note">Or drop the file on the box. It stays in your browser. Nothing is uploaded.</p>
+<label class="bb-name">No logo file to hand? Type your brand name.<input type="text" id="brand" maxlength="28" autocomplete="organization" placeholder="Your brand"></label>
+</section>
+<section class="bb-step" aria-labelledby="s4"><h2 id="s4"><span>4</span>Send it to us</h2>
+<p>We reply with what this box would take: the kit, the pack, the samples.</p>
+<div class="bb-row"><button class="btn btn--dark" id="send" type="button">Ask about this box</button></div>
+<p class="bb-note" id="sent" hidden>In the real version this sends your product, design and contact details to the sales team. It is not connected in this prototype.</p>
+</section>
+</div>
+<div class="bb-stage" id="stage">
+<div class="bb-box" id="box"><img id="boximg" src="img/box-sq.webp" alt=""><div class="bb-faces" id="faces" aria-hidden="true"></div></div>
+<p class="bb-sum" id="sum" aria-live="polite"></p>
+</div>
+</main>
+<script>
+(function () {
+  /* Box renders: corner points of each face, in pixels of a 1500 x 1125 image. Filled in by the build step. */
+  var BOXES = /*BOXES*/{"sq": {"w": 1500, "h": 1125, "aspect": {"front": 1.0, "side": 0.2833, "top": 3.5294}, "front": [[521.6, 230.6], [1112.8, 191.5], [1107.9, 859.2], [524.8, 928.9]], "side": [[424.1, 211.9], [521.6, 230.6], [524.8, 928.9], [428.5, 895.6]], "top": [[424.1, 211.9], [1007.3, 174.5], [1112.8, 191.5], [521.6, 230.6]]}, "wide": {"w": 1500, "h": 1125, "aspect": {"front": 1.3356, "side": 0.3005, "top": 4.4444}, "front": [[502.9, 319.7], [1094.5, 280.4], [1089.9, 777.0], [506.4, 846.9]], "side": [[426.6, 304.6], [502.9, 319.7], [506.4, 846.9], [431.0, 820.0]], "top": [[426.6, 304.6], [1009.8, 267.1], [1094.5, 280.4], [502.9, 319.7]]}}/*END*/;
+  /* The library: every design here is one of the existing OEM box designs. plate = where "YOUR LOGO" sits (left, top, width, height in % of the front). */
+  var KITS = [
+    { id: 'chem', name: 'Chemistry Lab', kind: 'Science kit', designs: [
+      { id: 'chem-b', name: 'Blue band', box: 'wide', side: '#bbc3ce', top: '#0c366b', plate: [3, 1.3, 23, 14.3], bg: '#fff' },
+      { id: 'chem-a', name: 'Colour arc', box: 'wide', side: '#9daeb8', top: '#468f99', plate: [3, 1.3, 23.2, 14.6], bg: '#fff' } ] },
+    { id: 'earth', name: 'Earth Science Lab', kind: 'Science kit', designs: [
+      { id: 'earth', name: 'Blue band', box: 'sq', side: '#b3bcc9', top: '#092d61', plate: [3.2, 0.6, 21.5, 9.2], bg: '#fff' } ] },
+    { id: 'geode', name: 'Crystal Geode Lab', kind: 'Science kit', designs: [
+      { id: 'geode', name: 'Colour arc', box: 'sq', side: '#576fb6', top: '#356890', plate: [3.2, 1.4, 23, 10.8], bg: '#fff' } ] },
+    { id: 'glitter', name: 'Glitter Tattoos Studio', kind: 'Craft kit', designs: [
+      { id: 'glitter', name: 'Colour arc', box: 'sq', side: '#d19fb8', top: '#d6697b', plate: [3.2, 1.4, 23, 10.8], bg: '#fff' } ] },
+    { id: 'frame', name: 'Frame Game', kind: 'Wooden game', designs: [
+      { id: 'frame', name: 'Clean white', box: 'sq', side: '#cdc9c6', top: '#f4f2f1', plate: [5.2, 1.4, 15, 13.4], bg: '#f3f1ef' } ] }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { kit: KITS[0], design: KITS[0].designs[0], logo: null, name: '' };
+  var FH = 700;
+  function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
+  function mul(a, b) { var c = [], i, j, k, t; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) { t = 0; for (k = 0; k < 3; k++) t += a[3*i+k] * b[3*k+j]; c[3*i+j] = t; } return c; }
+  function basis(p) { var m = [p[0], p[2], p[4], p[1], p[3], p[5], 1, 1, 1], a = adj(m), v = [a[0]*p[6]+a[1]*p[7]+a[2], a[3]*p[6]+a[4]*p[7]+a[5], a[6]*p[6]+a[7]*p[7]+a[8]]; return mul(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); }
+  function fit(el, w, h, q) {
+    var t = mul(basis([q[0][0], q[0][1], q[1][0], q[1][1], q[3][0], q[3][1], q[2][0], q[2][1]]), adj(basis([0, 0, w, 0, 0, h, w, h])));
+    for (var i = 0; i < 9; i++) t[i] /= t[8];
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.transform = 'matrix3d(' + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',') + ')';
+  }
+  function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
+  function size() { var B = BOXES[state.design.box]; $('faces').style.transform = 'scale(' + $('box').clientWidth / B.w + ')'; }
+  function drawBox() {
+    var d = state.design, B = BOXES[d.box], layer = $('faces'); layer.textContent = '';
+    $('boximg').src = 'img/box-' + d.box + '.webp';
+    layer.style.width = B.w + 'px'; layer.style.height = B.h + 'px';
+    var front = el('div', 'bb-face', layer); fit(front, Math.round(FH * B.aspect.front), FH, B.front);
+    var art = el('img', 'art', front); art.src = 'img/' + d.id + '.jpg'; art.alt = '';
+    if (state.logo || state.name) {
+      var p = el('div', 'bb-plate', front); p.style.left = d.plate[0] + '%'; p.style.top = d.plate[1] + '%'; p.style.width = d.plate[2] + '%'; p.style.height = d.plate[3] + '%'; p.style.background = d.bg;
+      if (state.logo) { var l = el('img', '', p); l.src = state.logo; l.alt = ''; }
+      else { var pw = FH * B.aspect.front * d.plate[2] / 100, ph = FH * d.plate[3] / 100, n = el('span', '', p); n.textContent = state.name; n.style.fontSize = Math.max(8, Math.min(ph * 0.62, pw * 1.75 / Math.max(4, state.name.length))) + 'px'; }
+    }
+    var side = el('div', 'bb-face', layer); fit(side, Math.round(FH * B.aspect.side), FH, B.side); side.style.background = d.side;
+    var top = el('div', 'bb-face', layer); fit(top, FH, Math.round(FH / B.aspect.top), B.top); top.style.background = d.top;
+    size();
+    $('sum').innerHTML = state.kit.name + ', ' + d.name.toLowerCase() + ' design' + (state.logo ? ', with your logo.' : state.name ? ', with your name.' : '.') + '<small>' + (state.logo || state.name ? 'The artwork is a ready design from our library. Your brand sits where the brand goes.' : 'Add your logo or your brand name in step 3 to see it on the pack.') + '</small>';
+  }
+  function tile(parent, o, img, sub, on, click) {
+    var b = el('button', 'bb-opt', parent); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var i = el('img', '', b); i.src = img; i.alt = ''; el('b', '', b).textContent = o.name; el('small', '', b).textContent = sub; b.addEventListener('click', click);
+  }
+  function drawLists() {
+    var k = $('kits'), d = $('designs'); k.textContent = ''; d.textContent = '';
+    KITS.forEach(function (kit) { tile(k, kit, 'img/' + kit.designs[0].id + '.jpg', kit.kind, kit === state.kit, function () { state.kit = kit; state.design = kit.designs[0]; draw(); }); });
+    state.kit.designs.forEach(function (des) { tile(d, des, 'img/' + des.id + '.jpg', 'Ready now', des === state.design, function () { state.design = des; draw(); }); });
+    el('div', 'bb-soon', d).textContent = state.kit.designs.length > 1 ? 'More designs to come.' : 'One design so far. More to come for every product.';
+  }
+  function draw() { drawLists(); drawBox(); }
+  function take(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var src = url;
+      try { /* cut away empty margins so the mark fills the brand space */
+        var k = Math.min(1, 900 / Math.max(img.naturalWidth || 900, img.naturalHeight || 900)), w = Math.max(1, Math.round((img.naturalWidth || 900) * k)), h = Math.max(1, Math.round((img.naturalHeight || 900) * k));
+        var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        var px = x.getImageData(0, 0, w, h).data, l = w, r = -1, t = h, b = -1, i, X, Y, white = px[3] > 250 && px[0] > 244 && px[1] > 244 && px[2] > 244;
+        for (Y = 0; Y < h; Y++) for (X = 0; X < w; X++) { i = (Y * w + X) * 4; if (px[i+3] < 24 || (white && px[i] > 244 && px[i+1] > 244 && px[i+2] > 244)) continue; if (X < l) l = X; if (X > r) r = X; if (Y < t) t = Y; if (Y > b) b = Y; }
+        if (r > l && b > t) { var o = document.createElement('canvas'); o.width = r - l + 1; o.height = b - t + 1; o.getContext('2d').drawImage(c, l, t, o.width, o.height, 0, 0, o.width, o.height); src = o.toDataURL('image/png'); }
+      } catch (e) {}
+      state.logo = src; $('clear').hidden = false; drawBox();
+    };
+    img.src = url;
+  }
+  $('logo').addEventListener('change', function () { take(this.files[0]); });
+  $('clear').addEventListener('click', function () { state.logo = null; $('logo').value = ''; this.hidden = true; drawBox(); });
+  $('brand').addEventListener('input', function () { state.name = this.value.trim(); if (!state.logo) drawBox(); });
+  $('send').addEventListener('click', function () { $('sent').hidden = false; });
+  var stage = $('stage');
+  ['dragenter', 'dragover'].forEach(function (t) { stage.addEventListener(t, function (e) { e.preventDefault(); stage.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { stage.addEventListener(t, function (e) { e.preventDefault(); stage.classList.remove('over'); }); });
+  stage.addEventListener('drop', function (e) { take(e.dataTransfer.files[0]); });
+  window.addEventListener('resize', size); if (window.ResizeObserver) new ResizeObserver(size).observe($('box'));
+  draw();
+})();
+</script>
+</body>
+</html>

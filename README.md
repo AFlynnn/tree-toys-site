@@ -30,6 +30,11 @@ Static site for treetoys.com. Direction B, "Proof first". Design pass of 8 Dec 2
 - To rebuild the art: `python3 _art/blank_boxes.py WIDTH HEIGHT SAMPLES` (needs Blender's `bpy` Python module), `python3 _art/pack_groups.py WS_IMG_DIR ROO_IMG_DIR` (pack cut-outs from the two brand site repos), then `python3 _art/to_site.py WIDTH HEIGHT`.
 - The pack cut-outs are the brand sites' own images (Roo at 640 px). Swap in larger ones if the art department has them.
 
+## Box builder prototype (`_lab/box-builder/`)
+- A standalone sales tool, not linked from the site: pick a product, pick one of the ready OEM box designs, add a logo (or type a brand name), see the pack on a 3D box. Started 9 Dec 2026 as a rough version to show the team; the aim is a working tool for Nuremberg 2027 before it goes into the website.
+- The pack fronts are the existing OEM designs from `Sales System/Campaign-Image-Board/final-images/NEW OEM Assets`. The logo goes on a plate over the "YOUR LOGO" mark. Nothing is uploaded; the send step is not connected.
+- `python3 _lab/box-builder/make.py RENDER_DIR` rebuilds the two box images and their corner points.
+
 ## Checking
 `python3 -m http.server 8765` in this folder, then `python3 _qa/shoot.py` (needs Playwright and Chrome). It screenshots every page at 1440 and 390 wide and reports sideways scroll, broken images and fonts.
 
