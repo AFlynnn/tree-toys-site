@@ -291,32 +291,134 @@ def factory(p, heading="Where it is made."):
 
 
 # ------------------------------------------------------------------ home
+LOGODROP = r"""<script>
+(function () {
+  var roots = [].slice.call(document.querySelectorAll('[data-quads]')); if (!roots.length) return;
+  var FH = 600, faces = [], layers = [], inputs = [], clears = [];
+  function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
+  function mul(a, b) { var c = [], i, j, k, t; for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) { t = 0; for (k = 0; k < 3; k++) t += a[3*i+k] * b[3*k+j]; c[3*i+j] = t; } return c; }
+  function basis(p) { var m = [p[0], p[2], p[4], p[1], p[3], p[5], 1, 1, 1], a = adj(m), v = [a[0]*p[6]+a[1]*p[7]+a[2], a[3]*p[6]+a[4]*p[7]+a[5], a[6]*p[6]+a[7]*p[7]+a[8]]; return mul(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); }
+  function fit(el, w, h, q) { /* q: top-left, top-right, bottom-right, bottom-left */
+    var t = mul(basis([q[0][0], q[0][1], q[1][0], q[1][1], q[3][0], q[3][1], q[2][0], q[2][1]]), adj(basis([0, 0, w, 0, 0, h, w, h])));
+    for (var i = 0; i < 9; i++) t[i] /= t[8];
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.transform = 'matrix3d(' + [t[0], t[3], 0, t[6], t[1], t[4], 0, t[7], 0, 0, 1, 0, t[2], t[5], 0, t[8]].join(',') + ')';
+  }
+  function box(el, l, t, w, h) { el.style.left = l + '%'; el.style.top = t + '%'; el.style.width = w + '%'; el.style.height = h + '%'; return el; }
+  function mk(cls, parent) { var e = document.createElement(cls === 'face__logo' ? 'img' : 'div'); e.className = cls; if (cls === 'face__logo') e.alt = ''; parent.appendChild(e); return e; }
+  roots.forEach(function (root) {
+    var blank = root.querySelector('.blank'), layer = root.querySelector('.blank__faces'), D = JSON.parse(root.getAttribute('data-quads'));
+    layers.push(layer); inputs.push(root.querySelector('input[type=file]')); clears.push(root.querySelector('.lineup__clear'));
+    layer.style.width = D.w + 'px'; layer.style.height = D.h + 'px';
+    Object.keys(D.boxes).forEach(function (name) {
+      var b = D.boxes[name];
+      ['front', 'side', 'top'].forEach(function (f) {
+        var el = mk('face', layer), w = f === 'top' ? FH : Math.round(FH * b.aspect[f]), h = f === 'top' ? Math.round(FH / b.aspect.top) : FH;
+        fit(el, w, h, b[f]); faces.push({ el: el, box: name, face: f });
+      });
+    });
+    function size() { layer.style.transform = 'scale(' + blank.clientHeight / D.h + ')'; }
+    size(); window.addEventListener('resize', size);
+    if (window.ResizeObserver) new ResizeObserver(size).observe(blank);
+    ['dragenter', 'dragover'].forEach(function (t) { root.addEventListener(t, function (e) { e.preventDefault(); root.classList.add('over'); }); });
+    ['dragleave', 'drop'].forEach(function (t) { root.addEventListener(t, function (e) { e.preventDefault(); root.classList.remove('over'); }); });
+    root.addEventListener('drop', function (e) { take(e.dataTransfer.files[0]); });
+  });
+
+  function paint(src, colour, light) {
+    layers.forEach(function (l) { l.style.setProperty('--brand', colour || '#222'); });
+    faces.forEach(function (o) {
+      var el = o.el, logo; el.textContent = '';
+      if (!src) { if (o.face === 'front') { var ph = mk('face__ph', el); ph.textContent = 'Your logo'; if (o.box === 'wide') ph.style.inset = '17% 22%'; } return; }
+      if (o.face === 'side') { box(mk('face__fill', el), 0, 0, 100, 100); return; }
+      if (o.face === 'top') { if (o.box === 'square') box(mk('face__fill', el), 0, 0, 100, 100); return; }
+      if (light) { box(mk('face__fill', el), 0, 0, 100, 100); logo = box(mk('face__logo', el), 14, 22, 72, 56); }
+      else if (o.box === 'tall') { box(mk('face__fill', el), 0, 76, 100, 24); logo = box(mk('face__logo', el), 10, 11, 80, 54); }
+      else if (o.box === 'wide') { box(mk('face__fill', el), 0, 0, 30, 100); logo = box(mk('face__logo', el), 36, 17, 58, 66); }
+      else { box(mk('face__fill', el), 0, 0, 100, 100); box(mk('face__chip', el), 12, 18, 76, 64); logo = box(mk('face__logo', el), 19, 25, 62, 50); }
+      logo.src = src;
+    });
+  }
+  function tone(img) { /* the logo's main colour, so the boxes pick up the brand and not just a sticker */
+    try {
+      var c = document.createElement('canvas'), n = 48; c.width = c.height = n; var x = c.getContext('2d'); x.drawImage(img, 0, 0, n, n);
+      var d = x.getImageData(0, 0, n, n).data, vivid = {}, dark = {}, i, r, g, b, mx, mn, k;
+      for (i = 0; i < d.length; i += 4) { if (d[i+3] < 140) continue; r = d[i]; g = d[i+1]; b = d[i+2]; mx = Math.max(r, g, b); mn = Math.min(r, g, b);
+        k = (r >> 4) + ',' + (g >> 4) + ',' + (b >> 4);
+        if (mx > 60 && mx - mn > 0.3 * mx && mn < 200) vivid[k] = (vivid[k] || 0) + 1; else if (mx < 110) dark[k] = (dark[k] || 0) + 1; }
+      var pool = Object.keys(vivid).length ? vivid : dark, best = Object.keys(pool).sort(function (p, q) { return pool[q] - pool[p]; })[0];
+      if (!best) return '#222'; var v = best.split(',').map(function (s) { return s * 16 + 8; }); return 'rgb(' + v.join(',') + ')';
+    } catch (e) { return '#222'; }
+  }
+  var url;
+  function take(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      var src = url, t = tone(img), light = false;
+      try { /* cut away empty margins so the mark fills its space, and notice a white-on-clear logo */
+        var k = Math.min(1, 900 / Math.max(img.naturalWidth || 900, img.naturalHeight || 900)), w = Math.max(1, Math.round((img.naturalWidth || 900) * k)), h = Math.max(1, Math.round((img.naturalHeight || 900) * k));
+        var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+        var d = x.getImageData(0, 0, w, h).data, l = w, r = -1, tp = h, bt = -1, sum = 0, n = 0, i, px, py, bgw = d[3] > 250 && d[0] > 244 && d[1] > 244 && d[2] > 244;
+        for (py = 0; py < h; py++) for (px = 0; px < w; px++) { i = (py * w + px) * 4;
+          if (d[i+3] < 24 || (bgw && d[i] > 244 && d[i+1] > 244 && d[i+2] > 244)) continue;
+          if (px < l) l = px; if (px > r) r = px; if (py < tp) tp = py; if (py > bt) bt = py; sum += (d[i] + d[i+1] + d[i+2]) / 3; n++; }
+        if (r > l && bt > tp) { var o = document.createElement('canvas'); o.width = r - l + 1; o.height = bt - tp + 1; o.getContext('2d').drawImage(c, l, tp, o.width, o.height, 0, 0, o.width, o.height); src = o.toDataURL('image/png'); }
+        light = n > 0 && sum / n > 215;
+      } catch (e) {}
+      paint(src, t, light); clears.forEach(function (c) { c.hidden = false; });
+    };
+    img.src = url;
+  }
+  inputs.forEach(function (input) { input.addEventListener('change', function () { take(input.files[0]); }); });
+  clears.forEach(function (c) { c.addEventListener('click', function () { inputs.forEach(function (i) { i.value = ''; }); clears.forEach(function (k) { k.hidden = true; }); paint(null); }); });
+  paint(null);
+})();
+</script>
+"""
+
+
 def home():
     p = Page("home")
-    stats = [("30+", "years making children's products", False), ("172,000 sq ft", "factory production area", True),
-             ("150+", "staff", True), ("500,000+", "units a month", True), ("41", "WILD! Science kits", False),
-             ("45", "Roo Games titles", False), ("5", "third-party audits", False), ("[N]", "countries sold in", True)]
+    facts = [("30+", "years making children's products"), ("41", "WILD! Science kits"), ("45", "Roo Games titles"), ("5", "third-party audits")]
+    tbc = [("172,000 sq ft", "factory production area"), ("150+", "staff"), ("500,000+", "units a month"), ("[N]", "countries sold in")]
+    quads = (ROOT / "img" / "hero-blank.json").read_text().replace('"', "&quot;")
+    bw, bh = SIZES["hero-blank.webp"]
 
-    def ev(n, logo, title, body, img, alt, extra=""):
-        lg = p.img(logo[0], logo[1]) if logo else ""
-        return (f'<article class="card ev">{p.img(img, alt, "cover-32")}<div class="card__body">'
-                f'<div class="tag"><span class="num">{n}</span>{lg}</div><h3>{title}</h3><p>{body}</p>{extra}</div></article>')
+    def ev(logo, title, body, img, alt, extra=""):
+        by = f'<div class="by">{p.img(logo[0], "")}{logo[1]}</div>' if logo else ""
+        return f'<article>{p.img(img, alt, "shot")}{by}<h3>{title}</h3><p>{body}</p>{extra}</article>'
 
-    return p.head() + f"""<section class="hero hero--page">
-<div class="wrap">
-<div class="hero__grid hero__grid--photo">
-<div class="stack" style="gap: 26px">
-<h1>We make toys for other brands. <span class="hl">We also run two of our own.</span></h1>
-<p class="hero__lead">We design, make and sell our own two brands, WILD! Science and Roo Games. What we learn selling them goes into what we make for you.</p>
+    return p.head() + f"""<section class="stage">
+<div class="wrap stage__top">
+<h1><span>We make toys for other brands.</span> <span>We also run two of our own.</span></h1>
+<div class="stage__side">
+<p class="stage__lead">We design, make and sell our own two brands, WILD! Science and Roo Games. What we learn selling them goes into what we make for you.</p>
 <div class="btn-row">
-<a class="btn btn--yellow" href="#talk">Start a conversation</a>
-<a class="btn btn--ghost" href="#pack">Get the capability pack</a>
+<a class="btn btn--dark" href="#talk">Start a conversation</a>
+<a class="btn btn--line" href="#pack">Get the capability pack</a>
 </div>
 </div>
-<figure class="hero__photo">
-{p.img('factory.jpg', 'The Tree Toys building, with a container truck leaving the gate', lazy=False)}
+</div>
+<div class="lineup" id="lineup" data-quads="{quads}">
+<figure class="lineup__g lineup__g--ws">
+{p.img('hero-ws.webp', 'Three WILD! Science kits: Science Unboxed, Caves and Geodes Lab and Bubble Tea Kitchen', lazy=False)}
+<figcaption>{p.img('logo-ws.webp', 'WILD! Science', 'mark', lazy=False)}<span>Our brand</span></figcaption>
 </figure>
-</div>
+<figure class="lineup__g lineup__g--blank">
+<div class="blank" style="--ar: {bw} / {bh}">{p.img('hero-blank.webp', 'Three plain white boxes, waiting for a brand', lazy=False)}<div class="blank__faces" aria-hidden="true"></div></div>
+<figcaption>
+<b>Your brand</b>
+<label class="btn btn--dark btn--sm lineup__pick"><input type="file" accept="image/*" aria-describedby="drop-note">Try it with your logo</label>
+<button class="lineup__clear" type="button" hidden>Remove logo</button>
+<span class="lineup__note" id="drop-note">Choose a file or drop it on the boxes. It stays in your browser. Nothing is uploaded.</span>
+</figcaption>
+</figure>
+<figure class="lineup__g lineup__g--roo">
+{p.img('hero-roo.webp', 'Three Roo Games boxes: Dino Quest, Who Stole the Cookie? and Adventure Tiles', lazy=False)}
+<figcaption>{p.img('logo-roo.png', 'Roo Games', 'mark', lazy=False)}<span>Our brand</span></figcaption>
+</figure>
 </div>
 </section>
 <div class="strip">
@@ -326,56 +428,78 @@ def home():
 </div>
 </div>
 
-<section class="section section--tight-bottom" aria-label="Tree Toys in numbers">
+<section class="section" aria-label="Tree Toys in numbers">
 <div class="wrap">
-<dl class="stats">
-{"".join(f'<div><dt>{v}</dt><dd>{l}{" " + TC if tc else ""}</dd></div>' for v, l, tc in stats)}
+<dl class="facts">
+{"".join(f'<div><dt>{v}</dt><dd>{l}</dd></div>' for v, l in facts)}
+</dl>
+<dl class="facts facts--tbc">
+{"".join(f'<div><dt>{v}</dt><dd>{l} {TC}</dd></div>' for v, l in tbc)}
 </dl>
 </div>
 </section>
 
-<section class="section section--tight-bottom" id="shelf">
-<div class="wrap stack" style="gap: 28px">
-<div class="cols cols--end">
+<section class="section section--tight-top section--tight-bottom" id="shelf">
+<div class="wrap cols cols--end">
 <h2>Made here. Sold there.</h2>
 <p class="lead">This is our own shelf: the 2027 WILD! Science range. We planned it, designed it, tested it and sell it to retailers ourselves.</p>
 </div>
-{p.img('shelf-wide.jpg', 'The full 2027 WILD! Science range laid out across four retail bays', 'pic pic--shelf')}
-</div>
 </section>
-""" + factory(p) + f"""
-<section class="section section--sand" id="proof">
+<div class="bleed">{p.img('shelf-wide.jpg', 'The full 2027 WILD! Science range laid out across four retail bays')}</div>
+
+<section class="section" id="proof">
 <div class="wrap stack stack--lg">
-<div class="stack narrow">
-<p class="eyebrow">The evidence</p>
-<h2>Four things we do for our own brands before we do them for yours.</h2>
-</div>
-<div class="grid grid--ev">
-{ev('01', ('logo-ws.webp', 'WILD! Science'), 'Plan a range, not a one-off.', 'One master brand, six ranges, 41 kits. Each range has a clear role and price tier, so two bays or four still read as one system.', 'ws-families.jpg', 'Six WILD! Science packs, one from each range')}
-{ev('02', ('logo-ws.webp', 'WILD! Science'), 'Design the pack to sell from the shelf.', 'Every WILD! Science kit has new artwork for 2027: clearer titles, one family look, and the experiment on the front where a child can see it.', 'endcap.jpg', 'The 2027 WILD! Science range on a retail end cap')}
-{ev('03', ('logo-roo.png', 'Roo Games'), 'Build formats that keep growing.', 'Glow &amp; Solve turns a giant floor puzzle into a mystery: build it, shine the UV torch, solve the case. Same system, new adventure with every title.', 'roo-glow.jpg', 'Two children shining a UV torch over a Glow and Solve floor puzzle')}
-{ev('04', None, 'Take it through the audits.', 'Our own kits face the same checks your quality team will ask about: BV, Sedex, ICTI, SGS and FSC. The compliance team sits in our Taipei office, next to the designers.', 'lab-real.jpg', 'Three members of the compliance team working in the Taipei lab', p.link('quality', 'Quality and compliance'))}
+<h2 class="narrow">Four things we do for our own brands before we do them for yours.</h2>
+<div class="proof">
+{ev(('logo-ws.webp', 'WILD! Science'), 'Plan a range, not a one-off.', 'One master brand, six ranges, 41 kits. Each range has a clear role and price tier, so two bays or four still read as one system.', 'ws-families.jpg', 'Six WILD! Science packs, one from each range')}
+{ev(('logo-ws.webp', 'WILD! Science'), 'Design the pack to sell from the shelf.', 'Every WILD! Science kit has new artwork for 2027: clearer titles, one family look, and the experiment on the front where a child can see it.', 'endcap.jpg', 'The 2027 WILD! Science range on a retail end cap')}
+{ev(('logo-roo.png', 'Roo Games'), 'Build formats that keep growing.', 'Glow &amp; Solve turns a giant floor puzzle into a mystery: build it, shine the UV torch, solve the case. Same system, new adventure with every title.', 'roo-glow.jpg', 'Two children shining a UV torch over a Glow and Solve floor puzzle')}
+{ev(None, 'Take it through the audits.', 'Our own kits face the same checks your quality team will ask about: BV, Sedex, ICTI, SGS and FSC. The compliance team sits in our Taipei office, next to the designers.', 'lab-real.jpg', 'Three members of the compliance team working in the Taipei lab', p.link('quality', 'Quality and compliance'))}
 </div>
 </div>
 </section>
 
-<section class="section" id="make">
-<div class="wrap panel">
-<div class="cols cols--end">
-<h2>Now put <span class="hl">your name</span> on it.</h2>
-<p class="lead">Make it yours. The science and the wood are ours. The brand on the front of the box is yours. You do not have to start from zero.</p>
+<section class="yours" id="make" data-quads="{quads}">
+<div class="wrap yours__head">
+<h2>Now put your name on it.</h2>
+<div class="yours__pick">
+<label class="btn btn--dark lineup__pick"><input type="file" accept="image/*" aria-describedby="drop-note-2">Try it with your logo</label>
+<button class="lineup__clear" type="button" hidden>Remove logo</button>
+<span class="lineup__note" id="drop-note-2">It stays in your browser. Nothing is uploaded.</span>
 </div>
-<div class="packs packs--4">
+</div>
+<div class="blank yours__boxes" style="--ar: {bw} / {bh}">{p.img('hero-blank.webp', 'Three plain white boxes, waiting for a brand')}<div class="blank__faces" aria-hidden="true"></div></div>
+</section>
+<section class="section" aria-label="Two ways to start">
+<div class="wrap stack stack--lg">
+<p class="lead yours__lead">Make it yours. The science and the wood are ours. The brand on the front of the box is yours. You do not have to start from zero.</p>
+<div class="yours__packs">
 {p.img('oem-earth.jpg', 'An earth science lab kit in generic packaging')}
 {p.img('oem-frame.jpg', 'A wooden frame game in generic packaging')}
 {p.img('oem-geode.jpg', 'A crystal geode lab kit in generic packaging')}
 {p.img('oem-kloak.jpg', 'A wooden strategy game in generic packaging')}
 </div>
-<div class="grid grid--2">
-<div class="option"><p class="eyebrow">{OPT_A[0]}</p><h3>{OPT_A[1]}</h3><p>{OPT_A[2]}</p><p class="punch">The fastest way to a finished range.</p></div>
-<div class="option"><p class="eyebrow">{OPT_B[0]}</p><h3>{OPT_B[1]}</h3><p>{OPT_B[2]}</p><p class="punch">A product your competitors can't offer.</p></div>
+<div class="yours__opts">
+<div><p class="eyebrow">{OPT_A[0]}</p><h3>{OPT_A[1]}</h3><p>{OPT_A[2]}</p><p class="punch">The fastest way to a finished range.</p></div>
+<div><p class="eyebrow">{OPT_B[0]}</p><h3>{OPT_B[1]}</h3><p>{OPT_B[2]}</p><p class="punch">A product your competitors can't offer.</p></div>
 </div>
-<a class="btn btn--yellow" href="{p.url('make')}" style="align-self: flex-start">How Make it yours works</a>
+<a class="btn btn--dark" href="{p.url('make')}" style="align-self: flex-start">How Make it yours works</a>
+</div>
+</section>
+
+<section class="section section--dark" id="factory">
+<div class="wrap stack stack--lg">
+<div class="cols cols--end">
+<div class="stack"><p class="eyebrow">The factory and the people</p><h2>Where it is made.</h2></div>
+<p class="lead">[HOW PRODUCTION IS DESCRIBED: own factory, partner factories, or both. To confirm with Dennis.]</p>
+</div>
+<div class="made">
+{film(p)}
+<div class="proof-photos">
+<figure>{p.img('paint-line.jpg', 'A drying line of fans on the painting floor', 'pic pic--43')}<figcaption>Drying line on the painting floor.</figcaption></figure>
+<figure>{p.img('lab-real.jpg', 'Three members of the compliance team working in the Taipei lab', 'pic pic--43')}<figcaption>The compliance lab in our Taipei office.</figcaption></figure>
+</div>
+</div>
 </div>
 </section>
 
@@ -402,7 +526,7 @@ def home():
 </div>
 </section>
 
-""" + p.lite() + p.talk() + p.foot()
+""" + LOGODROP + p.lite() + p.talk() + p.foot()
 
 
 # ------------------------------------------------------------------ make it yours

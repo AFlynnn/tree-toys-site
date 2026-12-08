@@ -1,6 +1,6 @@
 # Tree Toys website
 
-Static site for treetoys.com. Direction B, "Proof first".
+Static site for treetoys.com. Direction B, "Proof first". Design pass of 8 Dec 2026: see "Look" below.
 
 ## Pages
 - `index.html` home
@@ -16,6 +16,19 @@ Static site for treetoys.com. Direction B, "Proof first".
 - Images: `img/`. After adding one, add its width and height to `img/sizes.json`.
 - Fonts are hosted in `fonts/` (Bricolage Grotesque and Inter, both SIL Open Font Licence). Nothing loads from Google.
 - The generated HTML is committed, so hosting only needs to copy the files.
+
+## Look (design pass, 8 Dec 2026)
+- One loud place, everything else quiet. The loud place is the amber stage (the logo's amber): the home hero and the "Now put your name on it" block. The rest is a white page, the logo's black for type, the logo's green for links and small labels, and one deep green for the dark blocks.
+- No single brand is the hero. The home line-up shows WILD! Science packs, plain white boxes, and Roo Games packs on one floor: two brands we run, and yours in the middle.
+- No tracked capital labels, no pill buttons, no numbered circles, no boxed cards around pictures. Pictures run large or edge to edge.
+- Inner pages only picked up the new colours, type and buttons in this pass. Their layouts are still the December review ones.
+
+## The logo boxes
+- A visitor picks or drops a logo file and it is fitted onto the plain boxes, in the hero and again under "Now put your name on it". It happens in the browser. Nothing is uploaded or stored.
+- `img/hero-blank.webp` is a 3D render of three plain boxes on a clear background. `img/hero-blank.json` holds the corner points of each front, side and top face in that image. The script in `build.py` (`LOGODROP`) maps a flat panel onto each face and blends it with the render's shading.
+- The logo's main colour is read from the file and used for the side panels and colour bands. A white-on-clear logo gets a full colour face.
+- To rebuild the art: `python3 _art/blank_boxes.py WIDTH HEIGHT SAMPLES` (needs Blender's `bpy` Python module), `python3 _art/pack_groups.py WS_IMG_DIR ROO_IMG_DIR` (pack cut-outs from the two brand site repos), then `python3 _art/to_site.py WIDTH HEIGHT`.
+- The pack cut-outs are the brand sites' own images (Roo at 640 px). Swap in larger ones if the art department has them.
 
 ## Checking
 `python3 -m http.server 8765` in this folder, then `python3 _qa/shoot.py` (needs Playwright and Chrome). It screenshots every page at 1440 and 390 wide and reports sideways scroll, broken images and fonts.

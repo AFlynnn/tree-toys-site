@@ -17,7 +17,7 @@ def fix(h):
 
 home = fix((ROOT / VIEWS["home"]).read_text())
 head = home[:home.index('<main id="main">')]
-head = re.sub(r"<title>.*?</title>", "<title>Tree Toys website: test build</title>", head)
+head = re.sub(r"<title>.*?</title>", "<title>Tree Toys website: test build</title>\n<meta name=\"claude:search\" content=\"Test build of the Tree Toys trade website, a toy manufacturer that makes science kits, wooden games and puzzles for other brands and runs WILD! Science and Roo Games. Six pages in one preview: home, make it yours, stock our brands, quality, about and contact. The home page has a line-up of product boxes where a visitor can try their own logo on plain white boxes.\">", head)
 head = re.sub(r'<link rel="preload"[^>]*>\n', "", head).replace(' aria-current="page"', "")
 PB = '<section class="section preview-band"'
 tail = home[home.index(PB):]
